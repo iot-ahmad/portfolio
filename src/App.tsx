@@ -8,6 +8,7 @@ import Manifesto from "@/sections/Manifesto";
 import Works from "@/sections/Works";
 import Capabilities from "@/sections/Capabilities";
 import About from "@/sections/About";
+import Credentials from "@/sections/Credentials";
 import Contact from "@/sections/Contact";
 import { NAV, PROFILE } from "@/lib/data";
 
@@ -24,7 +25,7 @@ function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const sectionIds = ["works", "capabilities", "about", "contact"];
+    const sectionIds = ["works", "capabilities", "about", "credentials", "contact"];
     const observers: IntersectionObserver[] = [];
     sectionIds.forEach((id) => {
       const el = document.getElementById(id);
@@ -143,6 +144,7 @@ export default function App() {
         <Works />
         <Capabilities />
         <About />
+        <Credentials />
         <Contact />
       </main>
     </>

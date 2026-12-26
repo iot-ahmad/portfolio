@@ -24,6 +24,18 @@ const TECH_ITEMS = [
     svg: '<svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="2" fill="#f7df1e"/><text x="27" y="27" text-anchor="end" font-family="Arial,sans-serif" font-weight="800" font-size="12" fill="#111">JS</text></svg>',
   },
   {
+    name: "TypeScript",
+    svg: '<svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="3" fill="#3178c6"/><text x="26.5" y="26.5" text-anchor="end" font-family="Arial,sans-serif" font-weight="800" font-size="12" fill="#fff">TS</text></svg>',
+  },
+  {
+    name: "React",
+    svg: '<svg viewBox="0 0 32 32" fill="none" stroke="#61dafb" stroke-width="1.6"><circle cx="16" cy="16" r="2.4" fill="#61dafb" stroke="none"/><ellipse cx="16" cy="16" rx="12" ry="4.6"/><ellipse cx="16" cy="16" rx="12" ry="4.6" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="4.6" transform="rotate(120 16 16)"/></svg>',
+  },
+  {
+    name: "Python",
+    svg: '<svg viewBox="0 0 32 32"><path fill="#3776ab" d="M15.9 4c-5.4 0-5.1 2.3-5.1 2.3v2.4h5.2v.8H8.7S5 9.1 5 14.8s3.2 5.5 3.2 5.5h1.9v-2.7s-.1-3.2 3.1-3.2h5.4s3 .1 3-2.9V6.8S22.1 4 15.9 4zm-2.9 1.7a1 1 0 110 2 1 1 0 010-2z"/><path fill="#ffd43b" d="M16.1 28c5.4 0 5.1-2.3 5.1-2.3v-2.4H16v-.8h7.3s3.7.4 3.7-5.3-3.2-5.5-3.2-5.5h-1.9v2.7s.1 3.2-3.1 3.2h-5.4s-3-.1-3 2.9v4.7S9.9 28 16.1 28zm2.9-1.7a1 1 0 110-2 1 1 0 010 2z"/></svg>',
+  },
+  {
     name: "C",
     svg: `<svg viewBox="0 0 32 32"><path fill="#5c6bc0" d="${HEX}"/><text x="16" y="21.5" font-size="15" ${T}>C</text></svg>`,
   },

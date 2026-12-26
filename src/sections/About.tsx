@@ -113,14 +113,14 @@ export default function About() {
 
       <h3 className="about__statement">
         <span className="mask-line">
-          <span>Curious by</span>
+          <span>Screens that</span>
         </span>
         <span className="mask-line">
-          <span>nature. Builder</span>
+          <span>talk to the</span>
         </span>
         <span className="mask-line">
           <span>
-            by <span className="lime">choice.</span>
+            <span className="lime">real world.</span>
           </span>
         </span>
       </h3>
@@ -135,9 +135,12 @@ export default function About() {
             <p className="about__bio" key={i} style={{ marginBottom: "1.25rem" }}>
               {i === 0 ? (
                 <>
-                  I'm <strong>Ahmad Al-Batayneh</strong>, a technology enthusiast who loves turning
-                  complex ideas into simple solutions. I'm always exploring, learning, and building
-                  something new.
+                  Most developers build for screens. I&rsquo;m{" "}
+                  <strong>Ahmad Al-Batayneh</strong> — I build for screens that talk to the real
+                  world. Studying <strong>IoT Engineering</strong> at{" "}
+                  <strong>Al-Balqa Applied University</strong> (Class of 2027), I design where a
+                  browser meets a circuit board — combining ESP32 embedded systems, cloud telemetry,
+                  and modern full-stack interfaces.
                 </>
               ) : (
                 p

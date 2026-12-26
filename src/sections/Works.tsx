@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectArt from "@/components/ProjectArt";
-import { PROJECTS } from "@/lib/data";
+import { MORE_PROJECTS, PROJECTS } from "@/lib/data";
 import type { Project } from "@/lib/data";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -220,6 +220,23 @@ export default function Works() {
           scrollTrigger: { trigger: ".works .section__head", start: "top 88%", once: true },
         }
       );
+
+      // More shipped builds grid reveal
+      gsap.fromTo(
+        ".more-card",
+        { opacity: 0, y: 26, scale: 0.96, filter: "blur(8px)" },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 0.8,
+          stagger: 0.08,
+          ease: "expo.out",
+          clearProps: "filter",
+          scrollTrigger: { trigger: ".more-works__grid", start: "top 86%", once: true },
+        }
+      );
     }, root);
 
     return () => ctx.revert();
@@ -239,6 +256,53 @@ export default function Works() {
         {PROJECTS.map((p, i) => (
           <ProjectItemCard key={p.id} project={p} index={i} />
         ))}
+      </div>
+
+      {/* More Shipped Builds from GitHub & LinkedIn */}
+      <div className="more-works">
+        <p className="cred-subhead mono">More Shipped Builds &amp; Hardware</p>
+        <div className="more-works__grid">
+          {MORE_PROJECTS.map((mp) => (
+            <article
+              key={mp.id}
+              className="more-card"
+              onPointerMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                e.currentTarget.style.setProperty("--mx", `${x.toFixed(1)}%`);
+                e.currentTarget.style.setProperty("--my", `${y.toFixed(1)}%`);
+              }}
+            >
+              <div className="more-card__top">
+                <span className="mono more-card__tag">{mp.tag}</span>
+                <span className="mono more-card__year">{mp.year}</span>
+              </div>
+              <h4 className="more-card__title">{mp.name}</h4>
+              {mp.highlight && <p className="more-card__highlight mono">{mp.highlight}</p>}
+              <p className="more-card__desc">{mp.description}</p>
+              <div className="more-card__footer">
+                <div className="cert-card__tags">
+                  {mp.stack.map((st) => (
+                    <span key={st} className="glass-chip mono">
+                      {st}
+                    </span>
+                  ))}
+                </div>
+                {mp.url && (
+                  <a
+                    className="more-card__link mono link-underline"
+                    href={mp.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Explore ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
