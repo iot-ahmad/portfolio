@@ -169,27 +169,47 @@ export default function Capabilities() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".cap-head",
-        { opacity: 0, y: 22 },
+        { opacity: 0, y: 24, filter: "blur(10px)" },
         {
           opacity: 1,
           y: 0,
-          duration: 0.75,
-          ease: "power3.out",
+          filter: "blur(0px)",
+          duration: 0.9,
+          ease: "expo.out",
+          clearProps: "filter",
           scrollTrigger: { trigger: ".cap-head", start: "top 88%", once: true },
         }
       );
 
       gsap.fromTo(
         ".cap-list li",
-        { opacity: 0, x: -24, y: 10 },
+        { opacity: 0, x: -28, y: 14, filter: "blur(8px)" },
         {
           opacity: 1,
           x: 0,
           y: 0,
-          duration: 0.75,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".cap-list", start: "top 85%", once: true },
+          filter: "blur(0px)",
+          duration: 0.85,
+          stagger: 0.1,
+          ease: "expo.out",
+          clearProps: "filter",
+          scrollTrigger: { trigger: ".cap-list", start: "top 86%", once: true },
+        }
+      );
+
+      // Subtle scrubbed parallax depth for the 3D tech orbit stage
+      gsap.fromTo(
+        ".cap-stage",
+        { y: 32 },
+        {
+          y: -32,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".cap-wrap",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.8,
+          },
         }
       );
     }, root);

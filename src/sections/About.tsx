@@ -13,37 +13,76 @@ export default function About() {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".about__statement .mask-line > span",
-        { yPercent: 100 },
-        {
-          yPercent: 0,
-          duration: 0.85,
-          stagger: 0.08,
-          ease: "power4.out",
-          scrollTrigger: { trigger: ".about__statement", start: "top 82%", once: true },
-        }
-      );
-      gsap.fromTo(
-        ".about__photo img",
-        { clipPath: "inset(0 0 100% 0)", scale: 1.12 },
-        {
-          clipPath: "inset(0 0 0% 0)",
-          scale: 1,
-          duration: 1.0,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".about__photo", start: "top 82%", once: true },
-        }
-      );
-      gsap.fromTo(
-        ".about__bio, .about__stats",
-        { opacity: 0, y: 24 },
+        ".about .section__head",
+        { opacity: 0, y: 24, filter: "blur(12px)" },
         {
           opacity: 1,
           y: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".about__grid", start: "top 82%", once: true },
+          filter: "blur(0px)",
+          duration: 0.9,
+          ease: "expo.out",
+          clearProps: "filter",
+          scrollTrigger: { trigger: ".about .section__head", start: "top 88%", once: true },
+        }
+      );
+
+      gsap.fromTo(
+        ".about__statement .mask-line > span",
+        { yPercent: 105, opacity: 0, filter: "blur(14px)" },
+        {
+          yPercent: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 1.0,
+          stagger: 0.1,
+          ease: "expo.out",
+          clearProps: "filter",
+          scrollTrigger: { trigger: ".about__statement", start: "top 84%", once: true },
+        }
+      );
+
+      gsap.fromTo(
+        ".about__photo img",
+        { clipPath: "inset(0 0 100% 0)", scale: 1.16, filter: "blur(10px)" },
+        {
+          clipPath: "inset(0 0 0% 0)",
+          scale: 1.04,
+          filter: "blur(0px)",
+          duration: 1.15,
+          ease: "expo.out",
+          clearProps: "filter",
+          scrollTrigger: { trigger: ".about__photo", start: "top 84%", once: true },
+        }
+      );
+
+      // Scrubbed inner portrait parallax for cinematic depth
+      gsap.fromTo(
+        ".about__photo img",
+        { yPercent: -6 },
+        {
+          yPercent: 4,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".about__photo",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.85,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".about__bio, .about__stat",
+        { opacity: 0, y: 28, filter: "blur(8px)" },
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 0.85,
+          stagger: 0.1,
+          ease: "expo.out",
+          clearProps: "filter",
+          scrollTrigger: { trigger: ".about__grid", start: "top 84%", once: true },
         }
       );
       document.querySelectorAll<HTMLElement>(".about__stat-value").forEach((el) => {

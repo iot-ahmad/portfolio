@@ -1,5 +1,8 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Scene3D = lazy(() => import("@/components/Scene3D"));
 
@@ -15,24 +18,53 @@ export default function Hero({ start }: { start: boolean }) {
     const execute = () => {
       if (!root.current) return;
       ctx = gsap.context(() => {
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        // MotionSites Blur-to-Sharp cinematic headline entrance
+        const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         tl.fromTo(
           ".hero .hero__banner",
-          { y: 52, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.95, stagger: 0.15 }
+          { y: 56, opacity: 0, filter: "blur(16px)", scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            scale: 1,
+            duration: 1.1,
+            stagger: 0.14,
+            clearProps: "filter",
+          }
         )
           .fromTo(
             "[data-reveal='subtitle']",
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8 },
-            "-=0.5"
+            { y: 26, opacity: 0, filter: "blur(10px)" },
+            {
+              y: 0,
+              opacity: 1,
+              filter: "blur(0px)",
+              duration: 0.9,
+              clearProps: "filter",
+            },
+            "-=0.65"
           )
           .fromTo(
             "[data-reveal='meta']",
-            { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7 },
-            "-=0.4"
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.75 },
+            "-=0.55"
           );
+
+        // Cinematic Scrollytelling exit — gentle depth recede on scroll
+        gsap.to(".hero__content", {
+          y: -68,
+          opacity: 0.12,
+          filter: "blur(6px)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom 20%",
+            scrub: 0.7,
+          },
+        });
       }, root);
     };
 

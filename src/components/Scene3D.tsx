@@ -21,6 +21,7 @@ function Sculpture({
   const s1 = useRef<THREE.Mesh>(null);
   const s2 = useRef<THREE.Mesh>(null);
   const targetRot = useRef({ x: 0, y: 0 });
+  const smoothP = useRef(0);
   const size = useThree((s) => s.size);
 
   const glowTex = useMemo(() => {
@@ -40,44 +41,53 @@ function Sculpture({
 
   useFrame((state, delta) => {
     if (!group.current) return;
-    const p = progress.current;
+    // Steadycam damped scroll progress for silky scrollytelling
+    smoothP.current = THREE.MathUtils.damp(smoothP.current, progress.current, 4.2, delta);
+    const p = smoothP.current;
     const narrow = size.width < 700;
 
-    // responsive placement
+    // responsive placement with cinematic scroll drift
     group.current.position.x = THREE.MathUtils.damp(
       group.current.position.x,
-      narrow ? 0.15 : 0.9,
-      2,
+      (narrow ? 0.15 : 0.9) - p * (narrow ? 0.15 : 0.45),
+      2.6,
       delta
     );
-    const sc = narrow ? 0.8 : 1;
-    const sNow = THREE.MathUtils.damp(group.current.scale.x, sc, 2, delta);
+    group.current.position.y = THREE.MathUtils.damp(
+      group.current.position.y,
+      0.1 + p * 0.35,
+      2.6,
+      delta
+    );
+    const sc = (narrow ? 0.8 : 1) * (1 + p * 0.12);
+    const sNow = THREE.MathUtils.damp(group.current.scale.x, sc, 2.4, delta);
     group.current.scale.setScalar(sNow);
 
-    // satellites drift outward on narrow screens so they clear the headline
+    // satellites drift outward on narrow screens and separate gently on scroll
     const sat = (mesh: THREE.Mesh | null, bx: number, by: number, bz: number, m: number) => {
       if (!mesh) return;
-      mesh.position.x = THREE.MathUtils.damp(mesh.position.x, narrow ? bx * m : bx, 2, delta);
-      mesh.position.y = THREE.MathUtils.damp(mesh.position.y, narrow ? by * m : by, 2, delta);
-      mesh.position.z = bz;
+      const spread = 1 + p * 0.35;
+      mesh.position.x = THREE.MathUtils.damp(mesh.position.x, (narrow ? bx * m : bx) * spread, 2.4, delta);
+      mesh.position.y = THREE.MathUtils.damp(mesh.position.y, (narrow ? by * m : by) + p * 0.45, 2.4, delta);
+      mesh.position.z = bz + p * 0.5;
     };
     sat(s1.current, -2.5, 1.15, -0.6, 1.5);
     sat(s2.current, -1.7, -1.3, 0.4, 1.7);
 
-    // mouse-responsive parallax
+    // mouse-responsive parallax + scroll orbit
     const { pointer } = state;
     targetRot.current.y = pointer.x * 0.45;
     targetRot.current.x = -pointer.y * 0.3;
     group.current.rotation.y = THREE.MathUtils.damp(
       group.current.rotation.y,
-      targetRot.current.y + p * 1.4,
-      2.5,
+      targetRot.current.y + p * 1.85,
+      2.8,
       delta
     );
     group.current.rotation.x = THREE.MathUtils.damp(
       group.current.rotation.x,
-      targetRot.current.x + p * 0.35,
-      2.5,
+      targetRot.current.x + p * 0.48,
+      2.8,
       delta
     );
 
@@ -88,10 +98,10 @@ function Sculpture({
       knot.current.rotation.x += delta * 0.08;
     }
 
-    // scroll-driven camera drift
-    state.camera.position.z = THREE.MathUtils.lerp(6.4, 4.9, p);
-    state.camera.position.y = THREE.MathUtils.lerp(0, 0.55, p);
-    state.camera.lookAt(0, 0, 0);
+    // cinematic scroll-driven camera dolly & crane lift
+    state.camera.position.z = THREE.MathUtils.lerp(6.4, 4.55, p);
+    state.camera.position.y = THREE.MathUtils.lerp(0, 0.65, p);
+    state.camera.lookAt(0, p * 0.15, 0);
   });
 
   return (

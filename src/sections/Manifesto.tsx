@@ -12,41 +12,64 @@ export default function Manifesto() {
     if (!root.current) return;
 
     const ctx = gsap.context(() => {
+      // Blur-to-Sharp kinetic headline reveal
       gsap.fromTo(
         ".manifesto__statement .mask-line > span",
-        { yPercent: 100 },
+        { yPercent: 105, opacity: 0, filter: "blur(14px)" },
         {
           yPercent: 0,
-          duration: 0.85,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".manifesto__statement", start: "top 85%", once: true },
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 1.05,
+          stagger: 0.1,
+          ease: "expo.out",
+          clearProps: "filter",
+          scrollTrigger: { trigger: ".manifesto__statement", start: "top 86%", once: true },
         }
       );
 
       gsap.fromTo(
         ".manifesto__panel",
-        { opacity: 0, scale: 0.94, y: 24 },
+        { opacity: 0, scale: 0.9, filter: "blur(12px)" },
         {
           opacity: 1,
           scale: 1,
-          y: 0,
-          duration: 0.85,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".manifesto__panel", start: "top 85%", once: true },
+          filter: "blur(0px)",
+          duration: 1.0,
+          ease: "expo.out",
+          clearProps: "filter",
+          scrollTrigger: { trigger: ".manifesto__panel", start: "top 86%", once: true },
         }
       );
 
       gsap.fromTo(
         ".manifesto__body",
-        { opacity: 0, y: 20 },
+        { opacity: 0, y: 24, filter: "blur(8px)" },
         {
           opacity: 1,
           y: 0,
-          duration: 0.75,
-          delay: 0.1,
+          filter: "blur(0px)",
+          duration: 0.9,
+          delay: 0.12,
           ease: "power3.out",
+          clearProps: "filter",
           scrollTrigger: { trigger: ".manifesto__body", start: "top 88%", once: true },
+        }
+      );
+
+      // Cinematic scrubbed parallax depth between portrait and statement
+      gsap.fromTo(
+        ".manifesto__panel",
+        { y: 34 },
+        {
+          y: -34,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".manifesto",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.8,
+          },
         }
       );
     }, root);

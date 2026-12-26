@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectArt from "@/components/ProjectArt";
@@ -10,6 +10,14 @@ gsap.registerPlugin(ScrollTrigger);
 function ProjectItemCard({ project, index }: { project: Project; index: number }) {
   const num = String(index + 1).padStart(2, "0");
   const isEven = index % 2 === 0;
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    e.currentTarget.style.setProperty("--mx", `${x.toFixed(1)}%`);
+    e.currentTarget.style.setProperty("--my", `${y.toFixed(1)}%`);
+  };
 
   return (
     <article className={`project-wrap project-wrap--${project.id}`} data-index={index}>
@@ -24,8 +32,8 @@ function ProjectItemCard({ project, index }: { project: Project; index: number }
 
       {/* Grid: Visual Frame + Information Flow */}
       <div className={`project-grid ${isEven ? "" : "project-grid--reverse"}`}>
-        {/* Visual Showcase */}
-        <figure className="project-viz">
+        {/* Visual Showcase — Liquid Glass Frame with Pointer Spotlight */}
+        <figure className="project-viz" onPointerMove={handlePointerMove}>
           <ProjectArt kind={project.art} />
           <a
             className="project-go"
@@ -95,56 +103,120 @@ export default function Works() {
     if (!root.current) return;
 
     const ctx = gsap.context(() => {
-      // Staggered reveal for each project block
+      // Staggered Blur-to-Sharp & Scrollytelling reveals for each project block
       root.current!.querySelectorAll(".project-wrap").forEach((el) => {
-        gsap.fromTo(
-          el.querySelector(".project-head"),
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 85%", once: true },
-          }
-        );
+        const idx = el.querySelector(".project-idx");
+        const title = el.querySelector(".project-title");
+        const tag = el.querySelector(".project-tag");
+        const viz = el.querySelector(".project-viz");
+        const info = el.querySelector(".project-info");
+        const flowItems = el.querySelectorAll(".project-flow li");
 
-        gsap.fromTo(
-          el.querySelector(".project-viz"),
-          { opacity: 0, y: 32, scale: 0.98 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el.querySelector(".project-viz"), start: "top 85%", once: true },
-          }
-        );
+        if (idx || tag) {
+          gsap.fromTo(
+            [idx, tag].filter(Boolean),
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: "expo.out",
+              scrollTrigger: { trigger: el, start: "top 86%", once: true },
+            }
+          );
+        }
 
-        gsap.fromTo(
-          el.querySelector(".project-info"),
-          { opacity: 0, y: 26 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            delay: 0.08,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el.querySelector(".project-info"), start: "top 82%", once: true },
-          }
-        );
+        if (title) {
+          gsap.fromTo(
+            title,
+            { filter: "blur(14px)", y: 28, opacity: 0 },
+            {
+              filter: "blur(0px)",
+              y: 0,
+              opacity: 1,
+              duration: 1.0,
+              ease: "expo.out",
+              clearProps: "filter",
+              scrollTrigger: { trigger: el, start: "top 86%", once: true },
+            }
+          );
+        }
+
+        if (viz) {
+          gsap.fromTo(
+            viz,
+            { opacity: 0, scale: 0.94, filter: "blur(10px)" },
+            {
+              opacity: 1,
+              scale: 1,
+              filter: "blur(0px)",
+              duration: 1.05,
+              ease: "expo.out",
+              clearProps: "filter",
+              scrollTrigger: { trigger: viz, start: "top 88%", once: true },
+            }
+          );
+
+          // Scrubbed cinematic depth glide (owns `y` exclusively — zero conflict)
+          gsap.fromTo(
+            viz,
+            { y: 24 },
+            {
+              y: -24,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.85,
+              },
+            }
+          );
+        }
+
+        if (info) {
+          gsap.fromTo(
+            info,
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.85,
+              delay: 0.08,
+              ease: "expo.out",
+              scrollTrigger: { trigger: info, start: "top 84%", once: true },
+            }
+          );
+        }
+
+        if (flowItems.length) {
+          gsap.fromTo(
+            flowItems,
+            { opacity: 0, x: -16 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.6,
+              stagger: 0.06,
+              ease: "power3.out",
+              scrollTrigger: { trigger: info ?? el, start: "top 80%", once: true },
+            }
+          );
+        }
       });
 
-      // Section head animation
+      // Section head Blur-to-Sharp animation
       gsap.fromTo(
         ".works .section__head",
-        { opacity: 0, y: 20 },
+        { opacity: 0, y: 30, filter: "blur(14px)" },
         {
           opacity: 1,
           y: 0,
-          duration: 0.75,
-          ease: "power3.out",
+          filter: "blur(0px)",
+          duration: 1.0,
+          ease: "expo.out",
+          clearProps: "filter",
           scrollTrigger: { trigger: ".works .section__head", start: "top 88%", once: true },
         }
       );
